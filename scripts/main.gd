@@ -1,0 +1,66 @@
+extends Node2D
+@onready var fade: ColorRect = $HUD/Fade
+var first_load: bool = true
+var current_level_root: Node = null
+var exit: Area2D
+
+func _ready() -> void:
+	fade.color.a = 1.0
+	current_level_root = get_node("LevelRoot")
+	
+	await _load_place("stall_downstairs")
+	first_load = false
+
+func _load_place(place_name: String) -> void:
+	if !first_load:
+		await _fade(1.0)
+	
+	if current_level_root:
+		current_level_root.queue_free()
+		
+	var level_path = "res://scenes/places/%s.tscn" % place_name
+	current_level_root = load(level_path).instantiate()
+	current_level_root.name = "LevelRoot"
+	
+	var fiene: CharacterBody2D = current_level_root.get_node_or_null("Fiene")
+	fiene.first_load = first_load
+
+	if !first_load && place_name == "stall_downstairs":
+		var fiene_sprite: AnimatedSprite2D = fiene.get_node_or_null("AnimatedSprite2D")
+		fiene_sprite.flip_h = true
+	
+	add_child(current_level_root)
+	_setup_place(current_level_root)
+	
+	await _fade(0.0)
+
+func _setup_place(level_root: Node) -> void:
+	exit = level_root.get_node_or_null("Exit")
+	if exit:
+		exit.body_entered.connect(_on_exit)
+	
+	var bowls: Node2D = level_root.get_node_or_null("Bowls")
+	if bowls:
+		for bowl in bowls.get_children():
+			bowl.ate.connect(_on_bowl_ate)
+
+func _on_bowl_ate(body: Node, bowl: Node) -> void:
+	print(body, bowl)
+	
+	var fiene_sprite: AnimatedSprite2D = body.get_node_or_null("AnimatedSprite2D")
+	await fiene_sprite.animation_looped
+	body.animated = true
+	fiene_sprite.animation = "happy"
+	
+	var bowl_sprite: AnimatedSprite2D = bowl.get_node_or_null("AnimatedSprite2D")
+	bowl_sprite.animation = "%s_empty" % bowl.variant
+
+func _on_exit(body: Node) -> void:
+	if body.name == "Fiene":
+		body.movable = false
+		await _load_place(exit.to_level)
+
+func _fade(to_alpha: float) -> void:
+	var tween = create_tween()
+	tween.tween_property(fade, "color:a", to_alpha, 1.5)
+	await tween.finished

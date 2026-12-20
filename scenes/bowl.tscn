@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://staabkdod3us"]
+
+[ext_resource type="Texture2D" uid="uid://c0tst2i3ks4gh" path="res://assets/images/Tilemap/stall_tileset_16x16.png" id="1_5w6ed"]
+[ext_resource type="Script" uid="uid://380qfj8aejmn" path="res://scripts/bowl.gd" id="1_hnavn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nvoix"]
+atlas = ExtResource("1_5w6ed")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nigjc"]
+atlas = ExtResource("1_5w6ed")
+region = Rect2(16, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qw3yr"]
+atlas = ExtResource("1_5w6ed")
+region = Rect2(48, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fokr7"]
+atlas = ExtResource("1_5w6ed")
+region = Rect2(64, 48, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_okj63"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nvoix")
+}],
+"loop": 1,
+"name": &"brown_empty",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nigjc")
+}],
+"loop": 1,
+"name": &"brown_full",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qw3yr")
+}],
+"loop": 1,
+"name": &"grey_empty",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fokr7")
+}],
+"loop": 1,
+"name": &"grey_full",
+"speed": 1.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_okj63"]
+
+[node name="Bowl" type="Area2D" unique_id=1061154901]
+script = ExtResource("1_hnavn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=568630746]
+texture_filter = 1
+position = Vector2(24, 200)
+sprite_frames = SubResource("SpriteFrames_okj63")
+animation = &"grey_full"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=451999089]
+position = Vector2(24, 202)
+scale = Vector2(0.72, 0.72)
+shape = SubResource("CircleShape2D_okj63")
+
+[node name="Timer" type="Timer" parent="." unique_id=1314515139]
+wait_time = 60.0
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

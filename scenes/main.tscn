@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://db621u4juyucy"]
+
+[ext_resource type="Script" uid="uid://b28ovfokmwvmh" path="res://scripts/main.gd" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://duo42k4bboimf" path="res://scenes/places/stall_downstairs.tscn" id="2_sugp2"]
+
+[node name="Main" type="Node2D" unique_id=512731682]
+script = ExtResource("1_sugp2")
+
+[node name="LevelRoot" parent="." unique_id=982405305 instance=ExtResource("2_sugp2")]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=960534171]
+
+[node name="Fade" type="ColorRect" parent="HUD" unique_id=1787005465]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
