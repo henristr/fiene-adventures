@@ -7,11 +7,14 @@ const JUMP_VELOCITY = -850.0
 var animated: bool = false
 var movable: bool = true
 @export var first_load: bool
+var spawn_point: Vector2
 
 
 func _ready() -> void:
 	if first_load:
 		global_position = Vector2(176, 582)
+		
+	spawn_point = global_position
 
 func _physics_process(delta: float) -> void:	
 	if not animated:
@@ -45,6 +48,9 @@ func _physics_process(delta: float) -> void:
 		animated_sprite_2d.flip_h = false
 	elif direction == -1:
 		animated_sprite_2d.flip_h = true
+		
+	if global_position.y > 720.0:
+		global_position = spawn_point
 
 
 func _on_animated_sprite_2d_animation_looped() -> void:

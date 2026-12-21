@@ -79,3 +79,4 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="TouchControls" parent="Control" unique_id=1944245059 instance=ExtResource("3_sugp2")]
+visible = false
