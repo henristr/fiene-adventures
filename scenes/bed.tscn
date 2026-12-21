@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://by1kr0fbxmnlr"]
+
+[ext_resource type="Script" uid="uid://but8hxqs0mgek" path="res://scripts/bed.gd" id="1_akt7f"]
+[ext_resource type="Texture2D" uid="uid://dcrm35s2po6q6" path="res://assets/images/bett_sheet_32x16.png" id="2_fqty4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_raxto"]
+atlas = ExtResource("2_fqty4")
+region = Rect2(0, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_853xm"]
+atlas = ExtResource("2_fqty4")
+region = Rect2(32, 0, 32, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x7btf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_raxto")
+}],
+"loop": 1,
+"name": &"empty",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_853xm")
+}],
+"loop": 1,
+"name": &"hay",
+"speed": 1.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4cotb"]
+size = Vector2(96, 42)
+
+[node name="Bed" type="Area2D" unique_id=496385336]
+script = ExtResource("1_akt7f")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=235712438]
+texture_filter = 1
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_x7btf")
+animation = &"empty"
+autoplay = "empty"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=686477936]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_4cotb")

@@ -12,11 +12,11 @@ func _process(_delta: float) -> void:
 	if !empty:
 		for body in get_overlapping_bodies():
 			if body.name == "Fiene":
-				var sprite: AnimatedSprite2D = body.get_node_or_null("AnimatedSprite2D")
-				if sprite and sprite.animation == "eat":
-						ate.emit(body, self)
-						empty = true
-						break
+				if Input.is_action_just_pressed("interact"):
+					var sprite: AnimatedSprite2D = body.get_node_or_null("AnimatedSprite2D")
+					ate.emit(body, self)
+					empty = true
+					break
 
 
 func _on_timer_timeout() -> void:

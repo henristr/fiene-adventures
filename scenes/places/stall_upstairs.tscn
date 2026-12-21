@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://r5vksrc51jeh" path="res://assets/images/bg_stall_innen_320x192.png" id="3_2psdo"]
 [ext_resource type="Script" uid="uid://cbw806v6ped4x" path="res://scripts/exit.gd" id="3_3tuyb"]
 [ext_resource type="PackedScene" uid="uid://41m1flkdunuv" path="res://scenes/fiene.tscn" id="4_tabpb"]
+[ext_resource type="PackedScene" uid="uid://by1kr0fbxmnlr" path="res://scenes/bed.tscn" id="5_2psdo"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nvoix"]
 texture = ExtResource("1_3tuyb")
@@ -99,6 +100,10 @@ sources/0 = SubResource("TileSetAtlasSource_nvoix")
 size = Vector2(57, 121)
 
 [node name="LevelRoot" type="Node2D" unique_id=982405305]
+
+[node name="Bed" parent="." unique_id=496385336 instance=ExtResource("5_2psdo")]
+position = Vector2(1141, 588)
+scale = Vector2(1.5, 1.5)
 
 [node name="Fiene" parent="." unique_id=398656778 instance=ExtResource("4_tabpb")]
 position = Vector2(426, 642)

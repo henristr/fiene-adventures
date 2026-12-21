@@ -43,11 +43,15 @@ func _setup_place(level_root: Node) -> void:
 	if bowls:
 		for bowl in bowls.get_children():
 			bowl.ate.connect(_on_bowl_ate)
+			
+	var bed: Area2D = level_root.get_node_or_null("Bed")
+	if bed:
+		bed.sleeping.connect(_on_sleeping)
 
 func _on_bowl_ate(body: Node, bowl: Node) -> void:
-	print(body, bowl)
-	
 	var fiene_sprite: AnimatedSprite2D = body.get_node_or_null("AnimatedSprite2D")
+	fiene_sprite.animation = "eat"
+	body.animated = true
 	await fiene_sprite.animation_looped
 	body.animated = true
 	fiene_sprite.animation = "happy"
@@ -64,3 +68,16 @@ func _fade(to_alpha: float) -> void:
 	var tween = create_tween()
 	tween.tween_property(fade, "color:a", to_alpha, 1.5)
 	await tween.finished
+	
+func _on_sleeping(body: CharacterBody2D, bed: Area2D) -> void:
+	body.global_position = bed.global_position
+	var fiene_sprite: AnimatedSprite2D = body.get_node_or_null("AnimatedSprite2D")
+	if fiene_sprite:
+		fiene_sprite.animation = "sleep"
+		body.animated = true
+		var bed_sprite: AnimatedSprite2D = bed.get_node_or_null("AnimatedSprite2D")
+		if bed_sprite:
+			bed_sprite.animation = "hay"
+			await _fade(1.0)
+			bed_sprite.animation = "empty"
+			await _fade(0.0)

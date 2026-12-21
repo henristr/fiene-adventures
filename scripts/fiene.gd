@@ -45,12 +45,8 @@ func _physics_process(delta: float) -> void:
 		animated_sprite_2d.flip_h = false
 	elif direction == -1:
 		animated_sprite_2d.flip_h = true
-		
-	if Input.is_action_just_pressed("eat"):
-		animated_sprite_2d.animation = "eat"
-		animated = true
 
 
 func _on_animated_sprite_2d_animation_looped() -> void:
-	if animated_sprite_2d.animation == "eat" || animated_sprite_2d.animation == "happy":
+	if animated_sprite_2d.animation == "eat" || animated_sprite_2d.animation == "happy" || animated_sprite_2d.animation == "sleep":
 		animated = false
