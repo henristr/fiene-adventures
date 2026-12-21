@@ -13,7 +13,6 @@ func _process(_delta: float) -> void:
 		for body in get_overlapping_bodies():
 			if body.name == "Fiene":
 				if Input.is_action_just_pressed("interact"):
-					var sprite: AnimatedSprite2D = body.get_node_or_null("AnimatedSprite2D")
 					ate.emit(body, self)
 					empty = true
 					break

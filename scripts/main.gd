@@ -1,5 +1,7 @@
 extends Node2D
 @onready var fade: ColorRect = $HUD/Fade
+@onready var interact_panel: Panel = $HUD/MarginContainer/InteractPanel
+
 var first_load: bool = true
 var current_level_root: Node = null
 var exit: Area2D
@@ -43,10 +45,14 @@ func _setup_place(level_root: Node) -> void:
 	if bowls:
 		for bowl in bowls.get_children():
 			bowl.ate.connect(_on_bowl_ate)
+			bowl.body_entered.connect(_interact_show)
+			bowl.body_exited.connect(_interact_hide)
 			
 	var bed: Area2D = level_root.get_node_or_null("Bed")
 	if bed:
 		bed.sleeping.connect(_on_sleeping)
+		bed.body_entered.connect(_interact_show)
+		bed.body_exited.connect(_interact_hide)
 
 func _on_bowl_ate(body: Node, bowl: Node) -> void:
 	var fiene_sprite: AnimatedSprite2D = body.get_node_or_null("AnimatedSprite2D")
@@ -81,3 +87,11 @@ func _on_sleeping(body: CharacterBody2D, bed: Area2D) -> void:
 			await _fade(1.0)
 			bed_sprite.animation = "empty"
 			await _fade(0.0)
+
+func _interact_show(body: Node) -> void:
+	if body.name == "Fiene":
+		interact_panel.visible = true
+	
+func _interact_hide(body: Node) -> void:
+	if body.name == "Fiene":
+		interact_panel.visible = false
