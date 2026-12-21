@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://b28ovfokmwvmh" path="res://scripts/main.gd" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://duo42k4bboimf" path="res://scenes/places/stall_downstairs.tscn" id="2_sugp2"]
+[ext_resource type="Texture2D" uid="uid://dku2joaxrigvk" path="res://assets/images/Mobile/icon_hand.png" id="3_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://cao14wbxcqmeq" path="res://scenes/touch_controls.tscn" id="3_sugp2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0wfyh"]
 bg_color = Color(0, 0, 0, 0.49019608)
@@ -63,3 +65,17 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 24
 text = "E to interact"
+
+[node name="MobileInteractSprite" type="Sprite2D" parent="HUD/MarginContainer/InteractPanel" unique_id=380635422]
+texture_filter = 1
+position = Vector2(40.75, 31)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_jyhfs")
+
+[node name="Control" type="Control" parent="." unique_id=1505083354]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TouchControls" parent="Control" unique_id=1944245059 instance=ExtResource("3_sugp2")]

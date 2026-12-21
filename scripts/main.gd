@@ -1,13 +1,17 @@
 extends Node2D
 @onready var fade: ColorRect = $HUD/Fade
 @onready var interact_panel: Panel = $HUD/MarginContainer/InteractPanel
+@onready var mobile_interact_sprite: Sprite2D = $HUD/MarginContainer/InteractPanel/MobileInteractSprite
+@onready var touch_controls: CanvasLayer = $Control/TouchControls
 
 var first_load: bool = true
 var current_level_root: Node = null
 var exit: Area2D
+var is_touch: bool = DisplayServer.is_touchscreen_available()
 
 func _ready() -> void:
 	fade.color.a = 1.0
+	_set_touch_mode(is_touch)
 	current_level_root = get_node("LevelRoot")
 	
 	await _load_place("stall_downstairs")
@@ -90,8 +94,21 @@ func _on_sleeping(body: CharacterBody2D, bed: Area2D) -> void:
 
 func _interact_show(body: Node) -> void:
 	if body.name == "Fiene":
+		mobile_interact_sprite.visible = is_touch
 		interact_panel.visible = true
-	
+
 func _interact_hide(body: Node) -> void:
 	if body.name == "Fiene":
 		interact_panel.visible = false
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch or event is InputEventScreenDrag:
+		_set_touch_mode(true)
+	elif (event is InputEventKey or event is InputEventMouseButton) and event.device != InputEvent.DEVICE_ID_EMULATION:
+		_set_touch_mode(false)
+
+func _set_touch_mode(touch: bool) -> void:
+	is_touch = touch
+	touch_controls.visible = touch
+	if not touch:
+		mobile_interact_sprite.visible = false
