@@ -105,10 +105,11 @@ size = Vector2(57, 121)
 scale = Vector2(3, 3)
 
 [node name="Bowl" parent="Bowls" unique_id=1061154901 instance=ExtResource("2_nigjc")]
+position = Vector2(16, 200)
 variant = "brown"
 
 [node name="Bowl2" parent="Bowls" unique_id=2033735136 instance=ExtResource("2_nigjc")]
-position = Vector2(100, 0)
+position = Vector2(100, 200)
 variant = "grey"
 
 [node name="Fiene" parent="." unique_id=398656778 instance=ExtResource("5_sy8d2")]

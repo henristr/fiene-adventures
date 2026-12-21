@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1797878705|544371635';
+const CACHE_VERSION = '1797880042|1881957501';
 /** @type {string} */
 const CACHE_PREFIX = 'Fiene-Adventures-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;

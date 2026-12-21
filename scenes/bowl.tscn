@@ -61,12 +61,11 @@ script = ExtResource("1_hnavn")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=568630746]
 texture_filter = 1
-position = Vector2(24, 200)
 sprite_frames = SubResource("SpriteFrames_okj63")
 animation = &"grey_full"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=451999089]
-position = Vector2(24, 202)
+position = Vector2(0, 2.0000002)
 scale = Vector2(0.72, 0.72)
 shape = SubResource("CircleShape2D_okj63")
 
